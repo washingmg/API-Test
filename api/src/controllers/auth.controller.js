@@ -2,8 +2,6 @@ import * as authService from '../services/auth.service.js';
 import { successResponse } from '../utils/response.js';
 
 export const login = async (req, res, next) => {
-  // console.log('BODY:', req.body);
-  console.log('SIGN SECRET:', process.env.JWT_SECRET);
   try {
     const result = await authService.login(req.body);
     return successResponse(res, 200, result);

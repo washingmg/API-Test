@@ -14,10 +14,8 @@ app.use(express.json());
 app.use(helmet());
 app.use(cors());
 
-// rotas públicas
 app.use('/user', authRoutes);
 
-// rotas privadas (já protegidas internamente)
 app.use('/vendas', vendaRoutes);
 
 app.use(notFound);

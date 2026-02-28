@@ -1,24 +1,20 @@
 import mongoose from 'mongoose';
 import bcrypt from 'bcrypt';
 
-const userSchema = new mongoose.Schema(
-  {
-    username: {
-      type: String,
-      required: true,
-      unique: true,
-      trim: true,
-    },
-    password: {
-      type: String,
-      required: true,
-      select: false,
-    },
+const userSchema = new mongoose.Schema({
+  username: {
+    type: String,
+    required: true,
+    unique: true,
+    trim: true,
   },
-  { timestamps: true }
-);
+  password: {
+    type: String,
+    required: true,
+    select: false,
+  },
+});
 
-// Hook correto (promise based)
 userSchema.pre('save', async function () {
   if (!this.isModified('password')) return;
 

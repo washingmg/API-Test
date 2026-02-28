@@ -7,7 +7,6 @@ export async function register({ username, password }) {
   const exists = await User.findOne({ username });
   if (exists) throw new AppError('Usuário já existe', 409);
 
-  // model faz o hash automaticamente no pre('save')
   const user = await User.create({
     username,
     password,
@@ -20,7 +19,6 @@ export async function register({ username, password }) {
 }
 
 export async function login({ username, password }) {
-  // ⚠️ precisa do +password porque select:false
   const user = await User.findOne({ username }).select('+password');
   if (!user) throw new AppError('Credenciais inválidas', 401);
 
